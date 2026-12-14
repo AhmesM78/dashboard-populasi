@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bandingkan populasi 11 negara Asia Tenggara dan jelajahi perubahannya dari 2000 hingga 2025.">
+  <title>Populasi Asia Tenggara</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"
+    integrity="sha384-15+MaZPOQzB6LgzespevqKOM2SRE6r5627BhWsFOtm0OQQS0adbw35Gsmt3mxPVE" crossorigin="anonymous"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell hero-content">
+      <div class="intro">
+        <p class="source-label"><span aria-hidden="true"></span> WORLD DEVELOPMENT INDICATORS</p>
+        <h1>Populasi Asia Tenggara</h1>
+        <p>Perbandingan 11 negara dan perubahan populasi kawasan dari 2000 hingga 2025.</p>
+      </div>
+      <div class="filter">
+        <label for="year">Tahun data</label>
+        <select id="year" disabled></select>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <p id="status" class="status" role="status">Memuat data populasi…</p>
+    <noscript><p class="status">Aktifkan JavaScript untuk membuka visualisasi.</p></noscript>
+
+    <div id="dashboard" hidden>
+      <dl class="stats" aria-live="polite">
+        <div class="stat">
+          <dt>Total penduduk</dt>
+          <dd id="total"></dd>
+          <dd class="stat-note">Gabungan 11 negara</dd>
+        </div>
+        <div class="stat">
+          <dt>Pertumbuhan tahunan</dt>
+          <dd id="growth"></dd>
+          <dd id="growth-context" class="stat-note"></dd>
+        </div>
+        <div class="stat">
+          <dt>Negara dengan populasi terbesar</dt>
+          <dd id="largest"></dd>
+          <dd id="largest-value" class="stat-note"></dd>
+        </div>
+      </dl>
+
+      <div class="chart-grid">
+        <section class="card" aria-labelledby="ranking-title">
+          <header class="card-header">
+            <h2 id="ranking-title">Penduduk per negara</h2>
+            <p>Jumlah penduduk dalam juta jiwa · <span data-year></span></p>
+          </header>
+          <div class="chart-wrap bars">
+            <canvas id="country-chart" role="img" aria-label="Diagram batang populasi per negara" aria-describedby="ranking-note">Nilai per negara tersedia di tabel data.</canvas>
+          </div>
+          <p id="ranking-note" class="note"></p>
+        </section>
+
+        <section class="card composition" aria-labelledby="share-title">
+          <header class="card-header">
+            <h2 id="share-title">Komposisi populasi</h2>
+            <p>Bagian dari total kawasan · <span data-year></span></p>
+          </header>
+          <div class="chart-wrap pie">
+            <canvas id="share-chart" role="img" aria-label="Diagram lingkaran komposisi populasi" aria-describedby="share-note">Persentase populasi tersedia di daftar legenda.</canvas>
+          </div>
+          <ul id="share-legend" class="legend" aria-label="Persentase populasi per kelompok"></ul>
+          <p id="share-note" class="note"></p>
+        </section>
+
+        <section class="card trend-card" aria-labelledby="trend-title">
+          <header class="card-header">
+            <h2 id="trend-title">Tren populasi kawasan</h2>
+            <p>Total 11 negara dalam juta jiwa per tahun · 2000–2025</p>
+          </header>
+          <div class="chart-wrap trend">
+            <canvas id="trend-chart" role="img" aria-label="Diagram garis populasi kawasan dari 2000 hingga 2025" aria-describedby="trend-note">Gunakan pilihan tahun untuk mengetahui total penduduk setiap tahun.</canvas>
+          </div>
+          <p id="trend-note" class="note"></p>
+        </section>
+      </div>
+
+      <details class="data-panel">
+        <summary>Tabel populasi per negara</summary>
+        <table>
+          <caption id="data-caption"></caption>
+          <thead><tr><th scope="col">Negara</th><th scope="col">Penduduk (jiwa)</th><th scope="col">Bagian kawasan</th></tr></thead>
+          <tbody id="population-rows"></tbody>
+        </table>
+      </details>
+    </div>
+  </main>
+
+  <footer class="shell">
+    <p>Sumber data <a href="https://data.worldbank.org/indicator/SP.POP.TOTL">World Bank · Population, total</a></p>
+    <p>Angka dalam jiwa. Persentase dibulatkan untuk tampilan.</p>
+  </footer>
+</body>
+</html>
